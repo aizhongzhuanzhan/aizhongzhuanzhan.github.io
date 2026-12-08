@@ -11,6 +11,7 @@ const STYLES_PATH = path.join(ROOT, "assets", "styles.css");
 const MINIFIED_STYLES_PATH = path.join(ROOT, "assets", "styles.min.css");
 const SOURCE_URL = process.env.DATA_SOURCE_URL
   || "https://raw.githubusercontent.com/hvoyai/awesome-ai-api/main/data.json";
+import { API_GUIDES, renderApiGuide, renderApiGuideIndex } from "./api-guides.mjs";
 const ORIGIN = "https://aizhongzhuanzhan.github.io";
 const SITE_NAME = "AI 中转站推荐";
 const BAIDU_TONGJI_SCRIPT = [
@@ -609,6 +610,7 @@ function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
   const description = `${topic.label}专题收录 ${allMatches.length} 家公开资料相关的 AI API 中转站，对比在线率、延迟、模型数量和服务信息。`
     + `同时说明 ${topic.titleAlias || topic.label} 通道的接入方式、${topic.focus.slice(0, 3).join("、")}，以及计费复算与风险判断方法。`;
   const stats = topicStats(allMatches);
+  const apiGuide = API_GUIDES.find((guide) => guide.slug === topic.slug.replace("-zhongzhuanzhan", "-api"));
   const faq = topicFaq(topic);
   const jsonLd = renderTopicStructuredData({ topic, canonical, title, description, sites, totalMatches: allMatches.length, updatedDate });
   return `<!doctype html>
@@ -642,12 +644,12 @@ function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="topbar">
       <a class="wordmark" href="../" aria-label="AI 中转站推荐首页"><span>AI 中转站</span><strong>推荐</strong></a>
-      <nav aria-label="主要导航"><a href="../#ranking">推荐榜</a><a href="../#topics">模型专题</a><a href="../#guide">怎么选</a><a href="../#faq">常见问题</a></nav>
+      <nav aria-label="主要导航"><a href="../#ranking">推荐榜</a><a href="../#topics">模型专题</a><a href="../api-guides/">API 指南</a><a href="../#guide">怎么选</a></nav>
     </header>
     <main id="main">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="../">AI 中转站推荐</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(topic.label)}</span></nav>
       <section class="hero topic-hero">
-        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>怎么选与接入检查</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><p class="hero-copy">这一页按「能不能接、接完稳不稳」组织：先确认站点是否完整支持该模型与协议，再比较在线率、延迟和服务政策，最后用自己的真实任务小额验证。</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a></div></div>
+        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>怎么选与接入检查</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><p class="hero-copy">这一页按「能不能接、接完稳不稳」组织：先确认站点是否完整支持该模型与协议，再比较在线率、延迟和服务政策，最后用自己的真实任务小额验证。</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a>${apiGuide ? `<a href="../${apiGuide.slug}/">官方 API 怎么开通 →</a>` : ""}</div></div>
         <aside class="hero__panel" aria-label="专题概览"><p>公开资料匹配</p><strong>${allMatches.length}</strong><span>家 ${escapeHtml(topic.label)}</span><dl><div><dt>本页展示</dt><dd>${sites.length} 家</dd></div><div><dt>在线率样本</dt><dd>${stats.uptime.sample}/${stats.total}</dd></div><div><dt>更新时间</dt><dd>${updatedDate}</dd></div></dl></aside>
       </section>
 
@@ -869,7 +871,7 @@ function renderPage({ page, totalPages, sites, allSites, updatedDate }) {
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="topbar">
       <a class="wordmark" href="${root}/" aria-label="AI 中转站推荐首页"><span>AI 中转站</span><strong>推荐</strong></a>
-      <nav aria-label="主要导航"><a href="${root}/#ranking">推荐榜</a><a href="${root}/#topics">模型专题</a><a href="${root}/#guide">怎么选</a><a href="${root}/#faq">常见问题</a></nav>
+      <nav aria-label="主要导航"><a href="${root}/#ranking">推荐榜</a><a href="${root}/#topics">模型专题</a><a href="${root}/api-guides/">API 指南</a><a href="${root}/#guide">怎么选</a></nav>
     </header>
     <main id="main">
       ${renderBreadcrumbs(page, root)}
@@ -937,10 +939,11 @@ function minifyCss(css) {
   return `${minified}\n`;
 }
 
-function renderSitemap(totalPages, updatedDate) {
+function renderSitemap(totalPages, updatedDate, extraPaths = []) {
   const urls = [
     ...Array.from({ length: totalPages }, (_, index) => `${ORIGIN}${pagePath(index + 1)}`),
     ...TOPICS.map((topic) => `${ORIGIN}/${topic.slug}/`),
+    ...extraPaths.map((pathname) => `${ORIGIN}${pathname}`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -999,8 +1002,24 @@ async function build() {
   for (const { topic, html } of topicPages) {
     await atomicWrite(path.join(ROOT, topic.slug, "index.html"), minifyHtml(html));
   }
-  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(totalPages, updatedDate));
-  process.stdout.write(`已生成 ${totalPages} 个分页、${topicPages.length} 个模型专题，共 ${sites.length} 个站点（上限 ${MAX_SITES}）；数据日期 ${updatedDate}\n`);
+  // 官方 API 指南：对准 gemini api / deepseek api 这类产品词
+  const apiCounts = {};
+  for (const guide of API_GUIDES) {
+    const topic = TOPICS.find((item) => item.slug === guide.slug.replace("-api", "-zhongzhuanzhan"));
+    apiCounts[guide.slug] = topic ? sites.filter((site) => topicMatches(site, topic)).length : 0;
+  }
+  for (const guide of API_GUIDES) {
+    await atomicWrite(
+      path.join(ROOT, guide.slug, "index.html"),
+      minifyHtml(renderApiGuide({ guide, siteCount: apiCounts[guide.slug], updatedDate, origin: ORIGIN, analytics: BAIDU_TONGJI_SCRIPT })),
+    );
+  }
+  await atomicWrite(
+    path.join(ROOT, "api-guides", "index.html"),
+    minifyHtml(renderApiGuideIndex({ guides: API_GUIDES, siteCounts: apiCounts, updatedDate, origin: ORIGIN, analytics: BAIDU_TONGJI_SCRIPT })),
+  );
+  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(totalPages, updatedDate, API_GUIDES.map((guide) => `/${guide.slug}/`).concat("/api-guides/")));
+  process.stdout.write(`已生成 ${totalPages} 个分页、${topicPages.length} 个模型专题、${API_GUIDES.length} 个官方 API 指南，共 ${sites.length} 个站点（上限 ${MAX_SITES}）；数据日期 ${updatedDate}\n`);
 }
 
 await build();

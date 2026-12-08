@@ -10,6 +10,7 @@ const data = JSON.parse(await readFile(path.join(root, "data.json"), "utf8"));
 const sites = [...data.sites].sort((a, b) => a.rank - b.rank);
 const pageSize = 30;
 const totalPages = Math.ceil(sites.length / pageSize);
+const guides = ["gemini-api", "deepseek-api", "gpt-api", "grok-api", "claude-api"];
 const topics = [
   "gpt-zhongzhuanzhan",
   "claude-zhongzhuanzhan",
@@ -99,6 +100,9 @@ test("sitemap, robots, 404 and assets are coherent", async () => {
   const expected = [
     ...Array.from({ length: totalPages }, (_, index) => pageUrl(index + 1)),
     ...topics.map((slug) => `${origin}/${slug}/`),
+    // Official API guides target the product-word queries (gemini api, deepseek api…).
+    ...guides.map((slug) => `${origin}/${slug}/`),
+    `${origin}/api-guides/`,
   ];
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), expected);
   const robots = await readFile(path.join(root, "robots.txt"), "utf8");
