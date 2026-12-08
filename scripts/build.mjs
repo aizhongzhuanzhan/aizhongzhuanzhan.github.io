@@ -125,6 +125,11 @@ const TOPICS = [
     terms: ["gpt", "openai", "chatgpt"],
     intro: "GPT 中转站通常提供 OpenAI 兼容接口，适合对话、代码、结构化输出、工具调用和多模态任务。除了模型名称，还要核对 Responses API、Chat Completions、上下文长度、缓存和具体版本映射。",
     focus: ["确认 GPT 具体版本与上下文长度", "测试 Responses API 和工具调用", "验证图片、文件与结构化输出", "分别复算输入、输出和缓存费用"],
+    titleAlias: "ChatGPT / OpenAI",
+    aliasFaq: ["GPT 中转站和 ChatGPT 中转站是同一种服务吗？",
+      "搜索「GPT中转站」和「ChatGPT中转站」找的通常是同一类东西：以 OpenAI 兼容格式提供 gpt 系列模型接口的第三方网关。"
+      + "GPT 指模型本身，ChatGPT 指官方对话产品；中转站给的是 API 通道，不能替代 ChatGPT 网页账号。"
+      + "判断质量不看它写 GPT 还是 ChatGPT，而看模型列表是否写明具体型号、是否支持流式输出与工具调用、同一 prompt 下的实际响应是否稳定。"],
   },
   {
     slug: "claude-zhongzhuanzhan",
@@ -133,6 +138,11 @@ const TOPICS = [
     terms: ["claude", "anthropic"],
     intro: "Claude 中转站常用于长文本、代码和 Agent 任务。选择时应确认 Anthropic 原生协议或兼容层差异，并重点测试 Prompt Caching、工具调用、长输出稳定性以及 Sonnet、Opus 等版本映射。",
     focus: ["核对 Claude 版本和模型映射", "测试长输出与工具调用断流", "检查缓存写入和读取明细", "确认 Anthropic 原生协议兼容性"],
+    titleAlias: "Claude Code / Anthropic",
+    aliasFaq: ["Claude 中转站和 Claude Code 中转站是一回事吗？",
+      "不完全一样。Claude 中转站只要转发 Anthropic 的对话接口就能满足普通聊天和长文本需求；"
+      + "Claude Code 还要用工具调用、长会话上下文和流式输出，部分站点只做了对话接口转发，接上 Claude Code 会中途失败。"
+      + "如果你是为了编程而选站，先确认站点明确支持 Claude Code，再用真实仓库跑一段长任务验证。"],
   },
   {
     slug: "codex-zhongzhuanzhan",
@@ -141,6 +151,11 @@ const TOPICS = [
     terms: ["codex"],
     intro: "Codex 中转站面向代码生成、仓库分析和编程 Agent。普通聊天可用不代表长任务稳定，应使用真实代码仓库测试工具调用、上下文缓存、并发、错误恢复以及 Codex 客户端所需的接口能力。",
     focus: ["验证 Codex 客户端接入方式", "用多文件任务测试完整成功率", "检查长上下文、缓存和并发", "准备可快速切换的备用接口"],
+    titleAlias: "Codex / Codex CLI",
+    aliasFaq: ["Codex 中转站怎么接入 Codex 客户端？",
+      "常见做法是在 Codex 或兼容客户端里把 API Base URL 指向站点提供的 OpenAI 兼容地址，再填入站点生成的 Key，"
+      + "模型名按站点文档里的映射填写。接入后先跑一次最小任务确认连通，再用真实仓库验证工具调用、上下文和并发。"
+      + "接入失败时优先核对三件事：Base URL 是否带版本路径、模型名是否与站点列表一致、站点是否支持 Codex 需要的接口。"],
   },
   {
     slug: "gemini-zhongzhuanzhan",
@@ -149,6 +164,11 @@ const TOPICS = [
     terms: ["gemini"],
     intro: "Gemini 中转站常用于多模态、长上下文、代码和文档处理。需要区分 Gemini 原生接口与 OpenAI 兼容接口，并分别测试图片、文件、工具调用、安全过滤和具体模型版本。",
     focus: ["确认原生 Gemini 或兼容协议", "测试图片、文件和多模态输入", "核对安全过滤与错误返回", "检查模型版本和上下文限制"],
+    titleAlias: "Gemini API",
+    aliasFaq: ["Gemini 中转站和 Gemini API 官方接口怎么选？",
+      "官方入口是 Google AI Studio（个人与原型，可直接生成 Key）和 Vertex AI（企业，带配额与结算），"
+      + "通常需要可访问 Google 服务的网络环境和支持境外扣款的支付方式。中转站解决的是这两道门槛，代价是请求经过第三方，"
+      + "而且部分站点只做 OpenAI 兼容格式的文本转发，图片、长文档和工具调用会打折。数据敏感或需要原生多模态时优先官方接口。"],
   },
   {
     slug: "glm-zhongzhuanzhan",
@@ -157,6 +177,10 @@ const TOPICS = [
     terms: ["glm", "智谱"],
     intro: "GLM 中转站主要提供智谱 GLM 系列模型的统一 API 接入。应确认具体型号、工具调用、结构化输出、视觉能力和上下文限制，并检查兼容接口是否完整保留智谱原生能力。",
     focus: ["核对 GLM 具体型号", "测试工具调用、JSON 和视觉能力", "确认上下文、并发与限流", "检查原生能力在兼容层的差异"],
+    titleAlias: "智谱 GLM",
+    aliasFaq: ["GLM 中转站适合企业采购吗？",
+      "主要看票据和主体，而不是倍率。GLM 国内合规场景用得多，企业采购通常要求专票、对公转账、能签服务协议和明确的日志与数据处理说明；"
+      + "本站榜单的服务政策一栏可以直接筛掉不支持开票的站点，其余站点再按在线率和接口完整度排序。"],
   },
   {
     slug: "qwen-zhongzhuanzhan",
@@ -165,6 +189,11 @@ const TOPICS = [
     terms: ["qwen", "通义", "千问"],
     intro: "Qwen 中转站覆盖通义千问文本、代码和多模态模型。选择时要区分不同尺寸与用途，确认上下文、视觉或音频能力、工具调用、兼容协议和实际调用价格。",
     focus: ["区分 Qwen 不同尺寸和用途", "测试文本、代码与多模态能力", "确认原生协议和兼容层差异", "核对上下文、限流和调用价格"],
+    titleAlias: "通义千问 Qwen",
+    aliasFaq: ["Qwen 中转站和阿里云百炼官方接口差在哪？",
+      "官方接口在国内可直接注册、支持国内支付与开票，走阿里云体系，合规和稳定性更有保障；"
+      + "中转站的价值主要是把 Qwen 和 Claude、GPT 等模型放进同一个 Key，方便多模型切换。"
+      + "如果业务已经在阿里云内，优先用官方接口，中转只作为跨厂商统一调用的补充。"],
   },
   {
     slug: "kimi-zhongzhuanzhan",
@@ -173,6 +202,10 @@ const TOPICS = [
     terms: ["kimi", "moonshot", "月之暗面"],
     intro: "Kimi 中转站常用于中文长文本、文件处理和对话场景。应核对 Moonshot 或 Kimi 具体模型、上下文长度、文件能力、工具调用和费用，避免直接用网页会员体验推断 API 能力。",
     focus: ["确认 Kimi 与 Moonshot 模型映射", "测试中文长文本和文件处理", "检查上下文长度与超限行为", "区分网页会员能力和 API 计费"],
+    titleAlias: "Kimi / Moonshot",
+    aliasFaq: ["Kimi 会员能不能替代 Kimi API？",
+      "不能。会员是网页和 App 里的对话额度，不能拿来调用接口；中转站提供的是 Moonshot / Kimi 的 API 通道，按 Token 计费。"
+      + "用会员的体验去推断 API 能力也容易出错：上下文上限、文件处理、工具调用和限流都由 API 侧的套餐与站点策略决定。"],
   },
 ];
 
@@ -512,6 +545,7 @@ function topicMatches(site, topic) {
 
 function topicFaq(topic) {
   return [
+    ...(topic.aliasFaq ? [topic.aliasFaq] : []),
     [`${topic.label}应该怎么选择？`, `先确认候选站明确支持所需模型和接口，再用自己的真实任务测试流式输出、工具调用、上下文、成功率和账单。重点完成：${topic.focus.join("；")}。不要只依据首页价格或一次短对话决定长期使用。`],
     [`${topic.label}的价格应该怎样比较？`, "统一换算人民币充值比例、输入价格、输出价格、缓存读写、模型倍率和用户分组倍率，再复算一条实际请求。面板显示为美元不代表等同官方美元，低倍率也不代表所有模型和渠道采用相同价格。"],
     [`${topic.label}适合直接用于生产环境吗？`, "个人学习和能够随时迁移的任务可以先小额测试。生产环境还要评估数据隐私、运营主体、日志政策、限流、故障公告和备用供应商；涉及敏感数据或强 SLA 时，应优先考虑官方 API 或可签约的企业服务。"],
@@ -571,8 +605,9 @@ function renderTopicStructuredData({ topic, canonical, title, description, sites
 
 function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
   const canonical = `${ORIGIN}/${topic.slug}/`;
-  const title = `${topic.label}推荐｜${allMatches.length} 家 AI API 中转站对比`;
-  const description = `${topic.label}专题收录 ${allMatches.length} 家公开资料相关的 AI API 中转站，对比在线率、延迟、模型数量和服务信息，并提供接入验证、计费与安全选择指南。`;
+  const title = `${topic.label}推荐｜${allMatches.length} 家支持 ${topic.titleAlias || topic.label} 的中转站对比（${updatedDate.replaceAll("-", ".")} 更新）`;
+  const description = `${topic.label}专题收录 ${allMatches.length} 家公开资料相关的 AI API 中转站，对比在线率、延迟、模型数量和服务信息。`
+    + `同时说明 ${topic.titleAlias || topic.label} 通道的接入方式、${topic.focus.slice(0, 3).join("、")}，以及计费复算与风险判断方法。`;
   const stats = topicStats(allMatches);
   const faq = topicFaq(topic);
   const jsonLd = renderTopicStructuredData({ topic, canonical, title, description, sites, totalMatches: allMatches.length, updatedDate });
@@ -612,7 +647,7 @@ function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
     <main id="main">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="../">AI 中转站推荐</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(topic.label)}</span></nav>
       <section class="hero topic-hero">
-        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>推荐与对比</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a></div></div>
+        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>怎么选与接入检查</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><p class="hero-copy">这一页按「能不能接、接完稳不稳」组织：先确认站点是否完整支持该模型与协议，再比较在线率、延迟和服务政策，最后用自己的真实任务小额验证。</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a></div></div>
         <aside class="hero__panel" aria-label="专题概览"><p>公开资料匹配</p><strong>${allMatches.length}</strong><span>家 ${escapeHtml(topic.label)}</span><dl><div><dt>本页展示</dt><dd>${sites.length} 家</dd></div><div><dt>在线率样本</dt><dd>${stats.uptime.sample}/${stats.total}</dd></div><div><dt>更新时间</dt><dd>${updatedDate}</dd></div></dl></aside>
       </section>
 
@@ -674,7 +709,7 @@ function homeGuide() {
 
       <section class="channel-section" aria-labelledby="channel-title">
         <div class="section-kicker">上游类型</div>
-        <h2 id="channel-title">同一个接口页面，背后可能是不同生意</h2>
+        <h2 id="channel-title">中转站有哪些类型？同一个接口页面，背后可能是不同生意</h2>
         <p class="channel-lead">New API、Sub2API 或自研面板只是管理工具，不能直接证明渠道质量。真正需要判断的是请求最终走向哪里，以及这种上游的限制会不会影响你的任务。</p>
         <div class="channel-grid">
           <article><h3>官方按量 API 或合规代理</h3><p>通常按 Token 产生真实成本，模型参数和功能更接近官方。重点核对代理层是否改写参数、如何处理日志，以及故障赔付和合同主体。</p><strong>更适合：</strong><span>稳定生产、敏感或可审计业务</span></article>
@@ -785,19 +820,19 @@ function renderPage({ page, totalPages, sites, allSites, updatedDate }) {
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = first + sites.length - 1;
   const title = page === 1
-    ? `AI 中转站推荐｜${allSites.length} 家 API 中转站排名、对比与选择指南`
-    : `AI 中转站推荐第 ${page} 页｜排名 ${first}–${last}`;
+    ? `中转站｜AI 中转站与 API 中转站对比：${allSites.length} 家怎么选（${updatedDate.replaceAll("-", ".")} 更新）`
+    : `中转站第 ${page} 页｜AI 中转站排名 ${first}–${last}（在线率与延迟对比）`;
   const description = page === 1
-    ? `AI 中转站推荐收录 ${allSites.length} 家 API 中转站，静态对比在线率、响应延迟、模型覆盖、支付方式与服务政策，并提供计费、安全和接入测试指南。`
-    : `AI 中转站推荐第 ${page} 页，查看排名 ${first} 至 ${last} 的 AI API 中转站简介、成立日期、在线率、延迟、模型数量、用户评分和服务信息。`;
+    ? `中转站怎么选？收录 ${allSites.length} 家 AI 中转站与 API 中转站，逐家对比在线率、延迟、模型覆盖、支付方式、退款与开票政策，并给出倍率复算、接入测试和风险判断方法。`
+    : `中转站榜单第 ${page} 页，查看排名 ${first} 至 ${last} 的 AI 中转站与 API 中转站简介、成立日期、在线率、延迟、模型数量、用户评分、支付方式与服务政策。`;
   const stats = pageStats(sites);
   const relations = pageRelations(page, totalPages);
   const jsonLd = renderStructuredData({ page, canonical, title, description, sites, totalSites: allSites.length, updatedDate });
   const hero = page === 1
     ? `<p class="eyebrow">AI API SERVICE INDEX · ${updatedDate.replaceAll("-", ".")}</p>
-          <h1>AI 中转站推荐<br /><em>排名与选择指南</em></h1>
-          <p class="hero-copy">从运行表现、模型覆盖、用户评价和服务政策出发，先比较，再用真实任务小额验证。</p>
-          <div class="hero-actions"><a href="#ranking">浏览推荐榜</a><a href="#guide">阅读选择方法</a></div>`
+          <h1>中转站怎么选<br /><em>${allSites.length} 家 AI / API 中转站对比</em></h1>
+          <p class="hero-copy">把中转站当成一层需要验收的网关：先比在线率、延迟、模型覆盖和服务政策，再用自己的真实任务小额验证。</p>
+          <div class="hero-actions"><a href="#ranking">浏览中转站列表</a><a href="#guide">阅读选择方法</a></div>`
     : `<p class="eyebrow">RANKING PAGE ${String(page).padStart(2, "0")} · ${updatedDate.replaceAll("-", ".")}</p>
           <h1>AI 中转站推荐<br /><em>第 ${page} 页</em></h1>
           <p class="hero-copy">本页展示综合排名 ${first}–${last}。需要先了解选择方法？<a href="${root}/#guide">返回首页阅读完整指南</a>。</p>`;

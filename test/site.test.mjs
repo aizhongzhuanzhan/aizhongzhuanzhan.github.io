@@ -63,7 +63,8 @@ test("ranking pages have unique complete SEO metadata", async () => {
     const html = await readFile(pagePath(page), "utf8");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
-    assert.ok(title?.startsWith("AI 中转站推荐"));
+    assert.ok(title?.startsWith("中转站"), `page ${page} title should lead with 中转站: ${title}`);
+    assert.ok(title?.includes("AI 中转站"), `page ${page} title should mention AI 中转站: ${title}`);
     assert.ok(description?.includes("中转站"));
     assert.ok(html.includes(`<link rel="canonical" href="${pageUrl(page)}"`));
     assert.ok(html.includes('name="robots" content="index, follow'));
