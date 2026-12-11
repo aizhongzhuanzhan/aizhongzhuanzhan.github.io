@@ -204,6 +204,47 @@ export const API_GUIDES = [
       ["/", "中转站榜单"],
     ],
   },
+  {
+    slug: "codex-api",
+    vendor: "OpenAI",
+    name: "Codex API",
+    title: "Codex API 怎么开通？价格、Codex CLI 配置与国内使用（2026）",
+    description:
+      "Codex API 开通与接入指南：分清 ChatGPT 订阅额度与 OpenAI Platform 按量 API Key 的区别，提供 Codex CLI 环境变量与 Base URL 配置、Responses API 验证、缓存计费说明与国内中转站验收要点。",
+    h1: "Codex API 怎么开通、怎么配、国内怎么用",
+    lead:
+      "用 Codex 写代码有两种方式：用 ChatGPT 订阅账号登录，或直接走 OpenAI Platform 的 API Key 按量计费。两者的限额、并发和国内接入条件完全不同。",
+    sections: [
+      ["entry", "先分清两种入口：订阅登录 vs API Key 按量", `<p><strong>方式一：ChatGPT 订阅账号登录</strong>。适合个人日常开发，在官方 Codex CLI 里通过账号授权使用，按周期限额消费，不单独按 token 扣余额，但并发与高峰限流受套餐档位限制。</p>
+<p><strong>方式二：OpenAI Platform API Key（按量计费）</strong>。适合自动化流水线、团队项目或高频重度编程，按输入、输出和缓存 token 计费，可自由切换模型与 Base URL，也是绝大多数自定义客户端和第三方中转站采用的接入方式。</p>`],
+      ["config", "Codex CLI 接入与 Base URL 配置", `<p>走 API Key 模式时，先把密钥放进环境变量，再按官方文档在 <code>~/.codex/config.toml</code> 里指定 provider 与 <code>base_url</code>（默认指向 OpenAI 官方，切换兼容渠道时再改为目标地址）：</p>
+<pre><code>export OPENAI_API_KEY="你的 API Key"
+curl https://api.openai.com/v1/responses \\
+  -H "Authorization: Bearer $OPENAI_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"控制台模型列表里的 ID","input":"ping"}'</code></pre>
+<p>先用 <code>/v1/responses</code> 跑通一次最小请求，再启动 Codex CLI。如果 curl 报错 401/404，优先核对 Key 权限、Base URL 是否重复拼接 <code>/v1</code> 以及渠道是否支持 Responses API。</p>`],
+      ["price", "价格、长上下文与缓存命中率", `<p>编程 Agent 往往在单次任务里反复读取多个代码文件，输入 token 远大于输出 token。此时真正决定账单的不是单次对话标价，而是<strong>Prompt Caching 命中率</strong>。</p>
+<p>同样跑一个多文件重构任务，缓存稳定命中的通道费用可能只有未命中通道的几分之一。评估渠道成本时，务必用同一仓库跑一轮完整修改任务并核对账单里的缓存读取条目。</p>`],
+      ["china", "国内使用与中转站验收要点", `<p>直连官方同样需要可访问 OpenAI 的网络环境与境外支付方式。国内开发者若改用 Codex 中转站，必须用真实代码仓库做三项验收，不能只测一句“你好”：</p>
+<ul>
+<li><strong>协议完整度</strong>：是否完整支持 Responses API、流式输出和工具调用（只转发旧版 Chat Completions 的站点跑 Codex 会频繁报错）。</li>
+<li><strong>长任务稳定性</strong>：连续多轮编辑文件时是否中途断流、超时或触发 429 限流。</li>
+<li><strong>缓存与扣费透明</strong>：账单是否明确区分普通输入与缓存读取，且失败请求不重复扣费。</li>
+</ul>`],
+    ],
+    faq: [
+      ["Codex API 和 GPT API 是同一个 Key 吗？", "官方体系下都在 OpenAI Platform 控制台管理，同一个项目的 API Key 只要具备对应模型权限即可调用；但 ChatGPT 网页订阅额度不能当作 API 余额使用。"],
+      ["为什么普通 GPT 中转站接不上 Codex CLI？", "很多只支持旧版 /v1/chat/completions 的站点没有适配 Responses API、工具调用或长流式连接，导致 Codex CLI 初始化或执行命令时报错。选站前需确认明确支持 Codex。"],
+      ["用 Codex 跑大型仓库为什么费用涨得很快？", "编程代理每轮都会带上大量上下文文件。如果上游频繁切号导致 Prompt Caching 失效，每一轮都会按全额输入计费，建议开启缓存监控并准备备用通道。"],
+      ["Codex CLI 报错 401 或 404 先查什么？", "401 先查环境变量名与 Key 是否生效；404 重点检查 config.toml 里的 base_url 是否多拼或漏拼 /v1，以及所填模型 ID 是否在该站点的可用模型列表中。"],
+    ],
+    related: [
+      ["/codex-zhongzhuanzhan/", "Codex 中转站对比"],
+      ["/gpt-api/", "GPT / OpenAI API 指南"],
+      ["/", "中转站榜单"],
+    ],
+  },
 ];
 
 const escape = (value) => String(value ?? "")
@@ -259,6 +300,7 @@ export function renderApiGuide({ guide, siteCount, updatedDate, origin, analytic
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-language" content="zh-CN" />
     <title>${escape(guide.title)}</title>
     <meta name="description" content="${escape(guide.description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -273,6 +315,7 @@ export function renderApiGuide({ guide, siteCount, updatedDate, origin, analytic
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
+    <link rel="alternate" hreflang="x-default" href="${canonical}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${stylesHref}" />
     <script type="application/ld+json">${jsonLd}</script>
@@ -343,15 +386,18 @@ export function renderApiGuideIndex({ guides, siteCounts, updatedDate, origin, a
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>官方 API 指南：Gemini / DeepSeek / GPT / Grok / Claude 怎么开通（2026）</title>
-    <meta name="description" content="五个主流模型官方 API 的开通条件、计费方式、接口地址与国内使用限制，并说明什么情况下需要中转站、什么情况下直接用官方更合适。" />` +
+    <meta http-equiv="content-language" content="zh-CN" />
+    <title>2026 官方 API 开通指南：Codex/Gemini/DeepSeek/GPT/Claude</title>
+    <meta name="description" content="六个主流模型与编程工具官方 API（Codex、Gemini、DeepSeek、GPT、Grok、Claude）的开通条件、计费方式、接口地址与国内使用限制，并说明何时需要中转站。" />` +
     `
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="官方 API 指南：Gemini / DeepSeek / GPT / Grok / Claude" />
-    <meta property="og:description" content="五个主流模型官方 API 的开通条件、计费方式与国内使用限制。" />
+    <meta property="og:title" content="2026 官方 API 开通指南：Codex/Gemini/DeepSeek/GPT/Claude" />
+    <meta property="og:description" content="六个主流模型官方 API 的开通条件、计费方式与国内使用限制。" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${origin}/assets/og-image.svg" />
     <link rel="canonical" href="${canonical}" />
+    <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
+    <link rel="alternate" hreflang="x-default" href="${canonical}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/styles.min.css" />
     ${analytics}
@@ -368,7 +414,7 @@ export function renderApiGuideIndex({ guides, siteCounts, updatedDate, origin, a
         <div class="hero__copy">
           <p class="eyebrow">OFFICIAL API GUIDES · ${escape(updatedDate.replaceAll("-", "."))}</p>
           <h1>官方 API 指南</h1>
-          <p class="hero-copy">先把「官方怎么开通、按什么计费」弄清楚，再决定要不要用中转站。五个主流模型各一页，讲的都是能自己验证的步骤。</p>
+          <p class="hero-copy">先把「官方怎么开通、按什么计费」弄清楚，再决定要不要用中转站。六个主流模型与工具各一页，讲的都是能自己验证的步骤。</p>
         </div>
       </section>
       <section class="topic-directory">

@@ -152,7 +152,7 @@ const TOPICS = [
     terms: ["codex"],
     intro: "Codex 中转站面向代码生成、仓库分析和编程 Agent。普通聊天可用不代表长任务稳定，应使用真实代码仓库测试工具调用、上下文缓存、并发、错误恢复以及 Codex 客户端所需的接口能力。",
     focus: ["验证 Codex 客户端接入方式", "用多文件任务测试完整成功率", "检查长上下文、缓存和并发", "准备可快速切换的备用接口"],
-    titleAlias: "Codex / Codex CLI",
+    titleAlias: "Codex CLI",
     aliasFaq: ["Codex 中转站怎么接入 Codex 客户端？",
       "常见做法是在 Codex 或兼容客户端里把 API Base URL 指向站点提供的 OpenAI 兼容地址，再填入站点生成的 Key，"
       + "模型名按站点文档里的映射填写。接入后先跑一次最小任务确认连通，再用真实仓库验证工具调用、上下文和并发。"
@@ -605,9 +605,10 @@ function renderTopicStructuredData({ topic, canonical, title, description, sites
 }
 
 function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
+  const year = updatedDate.slice(0, 4);
   const canonical = `${ORIGIN}/${topic.slug}/`;
-  const title = `${topic.label}推荐｜${allMatches.length} 家支持 ${topic.titleAlias || topic.label} 的中转站对比（${updatedDate.replaceAll("-", ".")} 更新）`;
-  const description = `${topic.label}专题收录 ${allMatches.length} 家公开资料相关的 AI API 中转站，对比在线率、延迟、模型数量和服务信息。`
+  const title = `${topic.label}推荐 ${year}｜${allMatches.length} 家 ${topic.titleAlias || topic.short} 对比`;
+  const description = `${updatedDate} 更新：${topic.label}专题收录 ${allMatches.length} 家公开资料相关的 AI API 中转站，对比在线率、延迟、模型数量和服务信息。`
     + `同时说明 ${topic.titleAlias || topic.label} 通道的接入方式、${topic.focus.slice(0, 3).join("、")}，以及计费复算与风险判断方法。`;
   const stats = topicStats(allMatches);
   const apiGuide = API_GUIDES.find((guide) => guide.slug === topic.slug.replace("-zhongzhuanzhan", "-api"));
@@ -618,6 +619,7 @@ function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-language" content="zh-CN" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -635,6 +637,7 @@ function renderTopicPage({ topic, sites, allMatches, allSites, updatedDate }) {
     <meta name="twitter:image" content="${ORIGIN}/assets/og-image.svg" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
+    <link rel="alternate" hreflang="x-default" href="${canonical}" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/styles.min.css" />
     <script type="application/ld+json">${jsonLd}</script>
@@ -817,15 +820,16 @@ function renderStructuredData({ page, canonical, title, description, sites, tota
 }
 
 function renderPage({ page, totalPages, sites, allSites, updatedDate }) {
+  const year = updatedDate.slice(0, 4);
   const root = relativeRoot(page);
   const canonical = `${ORIGIN}${pagePath(page)}`;
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = first + sites.length - 1;
   const title = page === 1
-    ? `中转站｜AI 中转站与 API 中转站对比：${allSites.length} 家怎么选（${updatedDate.replaceAll("-", ".")} 更新）`
+    ? `中转站｜${year} AI 中转站与 API 中转站对比（${allSites.length} 家）`
     : `中转站第 ${page} 页｜AI 中转站排名 ${first}–${last}（在线率与延迟对比）`;
   const description = page === 1
-    ? `中转站怎么选？收录 ${allSites.length} 家 AI 中转站与 API 中转站，逐家对比在线率、延迟、模型覆盖、支付方式、退款与开票政策，并给出倍率复算、接入测试和风险判断方法。`
+    ? `${updatedDate} 更新：中转站怎么选？收录 ${allSites.length} 家 AI 中转站与 API 中转站，逐家对比在线率、延迟、模型覆盖、支付方式、退款与开票政策，并给出倍率复算、接入测试和风险判断方法。`
     : `中转站榜单第 ${page} 页，查看排名 ${first} 至 ${last} 的 AI 中转站与 API 中转站简介、成立日期、在线率、延迟、模型数量、用户评分、支付方式与服务政策。`;
   const stats = pageStats(sites);
   const relations = pageRelations(page, totalPages);
@@ -843,6 +847,7 @@ function renderPage({ page, totalPages, sites, allSites, updatedDate }) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-language" content="zh-CN" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -860,6 +865,7 @@ function renderPage({ page, totalPages, sites, allSites, updatedDate }) {
     <meta name="twitter:image" content="${ORIGIN}/assets/og-image.svg" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
+    <link rel="alternate" hreflang="x-default" href="${canonical}" />
     ${relations.previous ? `<link rel="prev" href="${relations.previous}" />` : ""}
     ${relations.next ? `<link rel="next" href="${relations.next}" />` : ""}
     <link rel="icon" href="${root}/assets/favicon.svg" type="image/svg+xml" />
@@ -937,6 +943,25 @@ function minifyCss(css) {
     minified = minified.replace(`___CSS_STRING_${index}___`, value);
   });
   return `${minified}\n`;
+}
+
+function renderLlmsTxt(sites, updatedDate) {
+  const topicLines = TOPICS.map((topic) => `- [${topic.label}](${ORIGIN}/${topic.slug}/): ${topic.intro}`).join("\n");
+  const guideLines = API_GUIDES.map((guide) => `- [${guide.name} 指南](${ORIGIN}/${guide.slug}/): ${guide.lead}`).join("\n");
+  return `# ${SITE_NAME}
+
+> ${SITE_NAME}（${ORIGIN}）是一个中文 AI 中转站与 API 中转站选型对比枢纽，收录 ${sites.length} 家公开可查的 AI API 中转服务，提供在线率、延迟、模型覆盖、支付/退款/发票政策对比、倍率复算公式、上游渠道类型说明，以及 Codex、Gemini、DeepSeek、GPT、Grok、Claude 官方 API 开通指南。数据更新于 ${updatedDate}。
+
+## 榜单与选型
+- [中转站对比首页](${ORIGIN}/): ${sites.length} 家 AI / API 中转站对比、倍率公式与接入测试清单
+
+## 模型专题
+${topicLines}
+
+## 官方 API 开通指南
+- [官方 API 指南汇总](${ORIGIN}/api-guides/): 六大主流模型与工具的官方开通与国内接入说明
+${guideLines}
+`;
 }
 
 function renderSitemap(totalPages, updatedDate, extraPaths = []) {
@@ -1019,6 +1044,7 @@ async function build() {
     minifyHtml(renderApiGuideIndex({ guides: API_GUIDES, siteCounts: apiCounts, updatedDate, origin: ORIGIN, analytics: BAIDU_TONGJI_SCRIPT })),
   );
   await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(totalPages, updatedDate, API_GUIDES.map((guide) => `/${guide.slug}/`).concat("/api-guides/")));
+  await atomicWrite(path.join(ROOT, "llms.txt"), renderLlmsTxt(sites, updatedDate));
   process.stdout.write(`已生成 ${totalPages} 个分页、${topicPages.length} 个模型专题、${API_GUIDES.length} 个官方 API 指南，共 ${sites.length} 个站点（上限 ${MAX_SITES}）；数据日期 ${updatedDate}\n`);
 }
 

@@ -1,0 +1,24 @@
+# AI 中转站推荐
+
+> AI 中转站推荐（https://aizhongzhuanzhan.github.io）是一个中文 AI 中转站与 API 中转站选型对比枢纽，收录 120 家公开可查的 AI API 中转服务，提供在线率、延迟、模型覆盖、支付/退款/发票政策对比、倍率复算公式、上游渠道类型说明，以及 Codex、Gemini、DeepSeek、GPT、Grok、Claude 官方 API 开通指南。数据更新于 2026-12-10。
+
+## 榜单与选型
+- [中转站对比首页](https://aizhongzhuanzhan.github.io/): 120 家 AI / API 中转站对比、倍率公式与接入测试清单
+
+## 模型专题
+- [GPT 中转站](https://aizhongzhuanzhan.github.io/gpt-zhongzhuanzhan/): GPT 中转站通常提供 OpenAI 兼容接口，适合对话、代码、结构化输出、工具调用和多模态任务。除了模型名称，还要核对 Responses API、Chat Completions、上下文长度、缓存和具体版本映射。
+- [Claude 中转站](https://aizhongzhuanzhan.github.io/claude-zhongzhuanzhan/): Claude 中转站常用于长文本、代码和 Agent 任务。选择时应确认 Anthropic 原生协议或兼容层差异，并重点测试 Prompt Caching、工具调用、长输出稳定性以及 Sonnet、Opus 等版本映射。
+- [Codex 中转站](https://aizhongzhuanzhan.github.io/codex-zhongzhuanzhan/): Codex 中转站面向代码生成、仓库分析和编程 Agent。普通聊天可用不代表长任务稳定，应使用真实代码仓库测试工具调用、上下文缓存、并发、错误恢复以及 Codex 客户端所需的接口能力。
+- [Gemini 中转站](https://aizhongzhuanzhan.github.io/gemini-zhongzhuanzhan/): Gemini 中转站常用于多模态、长上下文、代码和文档处理。需要区分 Gemini 原生接口与 OpenAI 兼容接口，并分别测试图片、文件、工具调用、安全过滤和具体模型版本。
+- [GLM 中转站](https://aizhongzhuanzhan.github.io/glm-zhongzhuanzhan/): GLM 中转站主要提供智谱 GLM 系列模型的统一 API 接入。应确认具体型号、工具调用、结构化输出、视觉能力和上下文限制，并检查兼容接口是否完整保留智谱原生能力。
+- [Qwen 中转站](https://aizhongzhuanzhan.github.io/qwen-zhongzhuanzhan/): Qwen 中转站覆盖通义千问文本、代码和多模态模型。选择时要区分不同尺寸与用途，确认上下文、视觉或音频能力、工具调用、兼容协议和实际调用价格。
+- [Kimi 中转站](https://aizhongzhuanzhan.github.io/kimi-zhongzhuanzhan/): Kimi 中转站常用于中文长文本、文件处理和对话场景。应核对 Moonshot 或 Kimi 具体模型、上下文长度、文件能力、工具调用和费用，避免直接用网页会员体验推断 API 能力。
+
+## 官方 API 开通指南
+- [官方 API 指南汇总](https://aizhongzhuanzhan.github.io/api-guides/): 六大主流模型与工具的官方开通与国内接入说明
+- [Gemini API 指南](https://aizhongzhuanzhan.github.io/gemini-api/): Gemini API 有两个官方入口：面向个人与原型的 Google AI Studio，和面向企业结算的 Vertex AI。两者的 Key、配额和计费都不同，选错入口会让后面每一步都别扭。
+- [DeepSeek API 指南](https://aizhongzhuanzhan.github.io/deepseek-api/): DeepSeek 和其他厂商不太一样：官方开放平台本身就支持国内手机号注册和人民币支付。所以「为什么要用中转站」这个问题，在 DeepSeek 身上要先想清楚。
+- [GPT API 指南](https://aizhongzhuanzhan.github.io/gpt-api/): GPT API 是 OpenAI 平台上的按量接口，和 ChatGPT 的订阅是两件事：一个按 token 计费、可编程调用，一个是产品订阅。
+- [Grok API 指南](https://aizhongzhuanzhan.github.io/grok-api/): Grok 的 API 由 xAI 提供，协议上兼容 OpenAI，所以接入成本不高；真正的问题是可选项——官方和第三方渠道都比 OpenAI、Anthropic 少。
+- [Claude API 指南](https://aizhongzhuanzhan.github.io/claude-api/): Claude API 和 OpenAI 协议不同：它走 /v1/messages，鉴权用 x-api-key，还带一个必须填的版本头。这三点决定了哪些客户端能直接接、哪些接不上。
+- [Codex API 指南](https://aizhongzhuanzhan.github.io/codex-api/): 用 Codex 写代码有两种方式：用 ChatGPT 订阅账号登录，或直接走 OpenAI Platform 的 API Key 按量计费。两者的限额、并发和国内接入条件完全不同。

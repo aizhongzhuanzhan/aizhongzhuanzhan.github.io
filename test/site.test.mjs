@@ -10,7 +10,7 @@ const data = JSON.parse(await readFile(path.join(root, "data.json"), "utf8"));
 const sites = [...data.sites].sort((a, b) => a.rank - b.rank);
 const pageSize = 30;
 const totalPages = Math.ceil(sites.length / pageSize);
-const guides = ["gemini-api", "deepseek-api", "gpt-api", "grok-api", "claude-api"];
+const guides = ["gemini-api", "deepseek-api", "gpt-api", "grok-api", "claude-api", "codex-api"];
 const topics = [
   "gpt-zhongzhuanzhan",
   "claude-zhongzhuanzhan",
@@ -68,6 +68,8 @@ test("ranking pages have unique complete SEO metadata", async () => {
     assert.ok(title?.includes("AI 中转站"), `page ${page} title should mention AI 中转站: ${title}`);
     assert.ok(description?.includes("中转站"));
     assert.ok(html.includes(`<link rel="canonical" href="${pageUrl(page)}"`));
+    assert.ok(html.includes('http-equiv="content-language" content="zh-CN"'));
+    assert.ok(html.includes('hreflang="x-default"'));
     assert.ok(html.includes('name="robots" content="index, follow'));
     assert.ok(html.includes('property="og:image"'));
     assert.ok(html.includes('name="twitter:card"'));
@@ -110,6 +112,7 @@ test("sitemap, robots, 404 and assets are coherent", async () => {
   const notFound = await readFile(path.join(root, "404.html"), "utf8");
   assert.match(notFound, /name="robots" content="noindex, follow"/);
   await access(path.join(root, ".nojekyll"));
+  await access(path.join(root, "llms.txt"));
   await access(path.join(root, "assets", "favicon.svg"));
   await access(path.join(root, "assets", "og-image.svg"));
   const sourceCss = await readFile(path.join(root, "assets", "styles.css"), "utf8");
