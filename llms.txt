@@ -1,6 +1,6 @@
 # AI 中转站推荐
 
-> AI 中转站推荐（https://aizhongzhuanzhan.github.io）是一个中文 AI 中转站与 API 中转站选型对比枢纽，收录 120 家公开可查的 AI API 中转服务，提供在线率、延迟、模型覆盖、支付/退款/发票政策对比、倍率复算公式、上游渠道类型说明，以及 Codex、Gemini、DeepSeek、GPT、Grok、Claude 官方 API 开通指南。数据更新于 2026-12-10。
+> AI 中转站推荐（https://aizhongzhuanzhan.github.io）是一个中文 AI 中转站与 API 中转站选型对比枢纽，收录 120 家公开可查的 AI API 中转服务，提供在线率、延迟、模型覆盖、支付/退款/发票政策对比、倍率复算公式、上游渠道类型说明，以及 Codex、Gemini、DeepSeek、GPT、Grok、Claude 官方 API 开通指南。数据更新于 2026-12-11。
 
 ## 榜单与选型
 - [中转站对比首页](https://aizhongzhuanzhan.github.io/): 120 家 AI / API 中转站对比、倍率公式与接入测试清单
