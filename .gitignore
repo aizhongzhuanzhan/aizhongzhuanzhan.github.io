@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+*.tmp
+
+# Private build inputs; publish only the checked Pages directory.
+/data.json
+*.json.tmp
+*.json.*.tmp
+/dist/
+.env
+.env.*
